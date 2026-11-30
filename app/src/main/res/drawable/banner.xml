@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 320 x 180 TV banner: a house and three app tiles, dark on light. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="320dp"
+    android:height="180dp"
+    android:viewportWidth="320"
+    android:viewportHeight="180">
+    <path
+        android:fillColor="#EEEDE8"
+        android:pathData="M0,0h320v180h-320Z" />
+    <path
+        android:fillColor="#111111"
+        android:pathData="M110,40L60,84h14v52h28v-32h16v32h28V84h14Z" />
+    <path
+        android:fillColor="#111111"
+        android:pathData="M180,56h80v20h-80Z M180,86h80v20h-80Z M180,116h80v20h-80Z" />
+</vector>

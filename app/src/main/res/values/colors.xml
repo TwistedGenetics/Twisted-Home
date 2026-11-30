@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Light, high-contrast palette: dark text on a light background throughout. -->
+<resources>
+    <color name="bg">#EEEDE8</color>
+    <color name="ink">#111111</color>
+    <color name="ink_soft">#333333</color>
+    <color name="tile_fill">#FFFFFF</color>
+    <color name="tile_stroke">#8C8C8C</color>
+    <color name="focus">#000000</color>
+</resources>

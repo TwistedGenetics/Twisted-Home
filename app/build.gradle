@@ -1,0 +1,56 @@
+plugins {
+    id 'com.android.application'
+}
+
+// GitHub Actions sets GITHUB_RUN_NUMBER, so every CI build gets a higher version
+// and installs over the previous one. Local builds are version 1.
+def runNumber = (System.getenv('GITHUB_RUN_NUMBER') ?: '1').toInteger()
+
+// Optional release signing key, supplied by CI secrets (see README).
+// Without it the APK is signed with a throwaway debug key.
+def keystorePath = System.getenv('TG_KEYSTORE_FILE')
+
+android {
+    namespace 'uk.co.twistedgenetics.home'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'uk.co.twistedgenetics.home'
+        minSdk 25          // Fire OS 6 and newer
+        targetSdk 34
+        versionCode runNumber
+        versionName "1.0.${runNumber}"
+    }
+
+    signingConfigs {
+        if (keystorePath) {
+            release {
+                storeFile file(keystorePath)
+                storePassword System.getenv('TG_KEYSTORE_PASSWORD')
+                keyAlias System.getenv('TG_KEY_ALIAS')
+                keyPassword System.getenv('TG_KEY_PASSWORD')
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig = keystorePath ? signingConfigs.release : signingConfigs.debug
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    lint {
+        abortOnError false
+        checkReleaseBuilds false
+    }
+}
+
+// No third-party libraries on purpose: less code on the stick, nothing extra to trust.
+dependencies {
+}

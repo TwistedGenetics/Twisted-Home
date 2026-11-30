@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Twisted Home</string>
+
+    <string name="favourites">Favourites</string>
+    <string name="all_apps">All apps</string>
+    <string name="fav_hint">Nothing here yet. Pick any app below and hold Select (or press ☰) to add it.</string>
+    <string name="footer_hint">Hold Select or press ☰ on any app for more options. The remote\'s Home button still opens Amazon\'s screen.</string>
+
+    <string name="options">Options</string>
+    <string name="fire_settings">Settings</string>
+    <string name="cancel">Cancel</string>
+    <string name="ok">OK</string>
+
+    <string name="menu_open">Open</string>
+    <string name="menu_pin">Add to favourites</string>
+    <string name="menu_unpin">Remove from favourites</string>
+    <string name="menu_move_left">Move left</string>
+    <string name="menu_move_right">Move right</string>
+    <string name="menu_hide">Hide from All apps</string>
+    <string name="menu_app_info">App info</string>
+
+    <string name="opt_startup_on">Open at start-up: On</string>
+    <string name="opt_startup_off">Open at start-up: Off</string>
+    <string name="opt_hidden">Hidden apps (%1$d)</string>
+    <string name="opt_home_on">Use as Home app: On</string>
+    <string name="opt_home_off">Use as Home app: Off (custom firmware only)</string>
+    <string name="opt_privacy">Privacy and passwords</string>
+
+    <string name="hidden_title">Hidden apps</string>
+    <string name="hidden_none">No hidden apps.</string>
+    <string name="unhide_item">Show %1$s</string>
+
+    <string name="startup_enabled">Twisted Home will open when the stick starts.</string>
+    <string name="startup_disabled">Open at start-up is off.</string>
+    <string name="startup_title">One more step</string>
+    <string name="startup_body">This Fire TV needs a one-time permission before Twisted Home can open itself at start-up.\n\nOn a computer on the same Wi-Fi, with ADB debugging switched on, run:\n\nadb shell appops set uk.co.twistedgenetics.home SYSTEM_ALERT_WINDOW allow\n\nTwisted Home never draws over other apps. Android just asks for this before any app can open itself at start-up.</string>
+
+    <string name="home_title">Use as Home app</string>
+    <string name="home_body">Amazon\'s firmware ignores this, so on a normal Fire TV the Home button still goes to Amazon\'s screen.\n\nIt only takes effect on an unlocked stick or custom firmware, where pressing Home will ask which Home app to use.</string>
+
+    <string name="privacy_title">Privacy and passwords</string>
+    <string name="privacy_body">Twisted Home has no internet permission, so it can\'t send anything off this stick.\n\nIt isn\'t a keyboard or an accessibility service, so it can\'t see what you type into YouTube or any other app. When you open an app, your typing goes straight to that app.\n\nAll it stores is which apps are favourites or hidden.</string>
+
+    <string name="cant_open">Couldn\'t open %1$s</string>
+    <string name="no_settings">Couldn\'t open Fire TV settings</string>
+    <string name="no_app_info">App info isn\'t available on this device</string>
+</resources>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Fire TV renders 1080p at roughly 960 x 540 dp. Sizes are set for reading from the sofa:
+    big text, big tiles, and the TV-safe margins Android TV recommends (48dp / 27dp).
+-->
+<resources>
+    <dimen name="safe_h">48dp</dimen>
+    <dimen name="safe_v">27dp</dimen>
+
+    <dimen name="fav_tile_w">256dp</dimen>
+    <dimen name="fav_tile_h">144dp</dimen>
+    <dimen name="fav_gap">20dp</dimen>
+    <dimen name="grid_tile_w">192dp</dimen>
+    <dimen name="grid_tile_h">108dp</dimen>
+    <dimen name="row_gap">14dp</dimen>
+
+    <dimen name="text_clock">56sp</dimen>
+    <dimen name="text_date">24sp</dimen>
+    <dimen name="text_section">28sp</dimen>
+    <dimen name="text_fav_label">22sp</dimen>
+    <dimen name="text_grid_label">20sp</dimen>
+    <dimen name="text_button">22sp</dimen>
+    <dimen name="text_hint">20sp</dimen>
+    <dimen name="text_dialog">24sp</dimen>
+    <dimen name="text_dialog_title">28sp</dimen>
+    <dimen name="text_dialog_body">22sp</dimen>
+</resources>
