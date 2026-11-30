@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Twisted Genetics helix: white strands, rungs lit green to blue like the MUTATOR panel. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="40dp"
+    android:height="66dp"
+    android:viewportWidth="40"
+    android:viewportHeight="66">
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M9.5,5.6 H30.5"
+        android:strokeColor="#7EE08A"
+        android:strokeLineCap="round"
+        android:strokeWidth="2.4" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M9.5,18.4 H30.5"
+        android:strokeColor="#6AD6A0"
+        android:strokeLineCap="round"
+        android:strokeWidth="2.4" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M9.5,26.6 H30.5"
+        android:strokeColor="#56CBB6"
+        android:strokeLineCap="round"
+        android:strokeWidth="2.4" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M9.5,39.4 H30.5"
+        android:strokeColor="#45AFD0"
+        android:strokeLineCap="round"
+        android:strokeWidth="2.4" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M9.5,47.6 H30.5"
+        android:strokeColor="#3A8FE6"
+        android:strokeLineCap="round"
+        android:strokeWidth="2.4" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M9.5,60.4 H30.5"
+        android:strokeColor="#2E6EFF"
+        android:strokeLineCap="round"
+        android:strokeWidth="2.4" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M8,1.5 C8,12 32,12 32,22.5 C32,33 8,33 8,43.5 C8,54 32,54 32,64.5"
+        android:strokeColor="#F2F4F3"
+        android:strokeLineCap="round"
+        android:strokeWidth="3.2" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M32,1.5 C32,12 8,12 8,22.5 C8,33 32,33 32,43.5 C32,54 8,54 8,64.5"
+        android:strokeColor="#F2F4F3"
+        android:strokeLineCap="round"
+        android:strokeWidth="3.2" />
+</vector>

@@ -2,6 +2,10 @@
 <resources>
     <string name="app_name">Twisted Home</string>
 
+    <string name="brand_twisted" translatable="false">TWISTED</string>
+    <string name="brand_genetics" translatable="false">GENETICS</string>
+    <string name="brand_word" translatable="false">HOME</string>
+
     <string name="favourites">Favourites</string>
     <string name="all_apps">All apps</string>
     <string name="fav_hint">Nothing here yet. Pick any app below and hold Select (or press ☰) to add it.</string>

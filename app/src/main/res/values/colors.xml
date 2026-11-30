@@ -1,10 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Light, high-contrast palette: dark text on a light background throughout. -->
+<!--
+    MUTATOR theme: the matte black Twisted Genetics panel, white Montserrat lettering,
+    Twisted Genetics mint for whatever is selected, and the lit green-to-blue MUTATOR gradient.
+-->
 <resources>
-    <color name="bg">#EEEDE8</color>
-    <color name="ink">#111111</color>
-    <color name="ink_soft">#333333</color>
-    <color name="tile_fill">#FFFFFF</color>
-    <color name="tile_stroke">#8C8C8C</color>
-    <color name="focus">#000000</color>
+    <color name="bg">#121212</color>
+    <color name="ink">#F2F4F3</color>
+    <color name="ink_soft">#AAB3AE</color>
+    <color name="tile_fill">#1A1A1A</color>
+    <color name="tile_stroke">#3A3A3A</color>
+    <color name="focus">#7EE08A</color>
+    <color name="focus_fill">#142A1E</color>
+
+    <!-- The lit gradient (theme Green to Blue) -->
+    <color name="accent_a">#7EE08A</color>
+    <color name="accent_mid">#4FC6C0</color>
+    <color name="accent_b">#2E6EFF</color>
 </resources>

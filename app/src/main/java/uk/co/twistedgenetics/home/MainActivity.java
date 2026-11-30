@@ -10,7 +10,8 @@ import android.content.DialogInterface;
 import android.content.Intent;
 import android.content.IntentFilter;
 import android.content.pm.PackageManager;
-import android.graphics.Typeface;
+import android.graphics.LinearGradient;
+import android.graphics.Shader;
 import android.graphics.drawable.Drawable;
 import android.net.Uri;
 import android.os.Build;
@@ -24,6 +25,7 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ArrayAdapter;
+import android.widget.Button;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ListView;
@@ -50,7 +52,7 @@ import java.util.concurrent.Executors;
  */
 public class MainActivity extends Activity {
 
-    private static final int GRID_COLUMNS = 4;
+    private static final int GRID_COLUMNS = 5;
     private static final String HOME_ALIAS = ".HomeAlias";
     private static final int MATCH = ViewGroup.LayoutParams.MATCH_PARENT;
     private static final int WRAP = ViewGroup.LayoutParams.WRAP_CONTENT;
@@ -93,6 +95,9 @@ public class MainActivity extends Activity {
         grid = findViewById(R.id.grid);
         btnOptions = findViewById(R.id.btn_options);
         btnSettings = findViewById(R.id.btn_settings);
+
+        Fonts.apply(scroll);
+        lightBrandWord(findViewById(R.id.brand_word));
 
         btnOptions.setOnClickListener(v -> showOptions());
         btnSettings.setOnClickListener(v -> openFireSettings());
@@ -253,6 +258,20 @@ public class MainActivity extends Activity {
         return row;
     }
 
+    /** Lights the brand word with the green-to-blue gradient, like the backlit MUTATOR lettering. */
+    private void lightBrandWord(final TextView word) {
+        word.post(() -> {
+            int width = word.getWidth();
+            if (width <= 0) {
+                return;
+            }
+            word.getPaint().setShader(new LinearGradient(0, 0, width, 0,
+                    new int[]{getColor(R.color.accent_a), getColor(R.color.accent_mid), getColor(R.color.accent_b)},
+                    null, Shader.TileMode.CLAMP));
+            word.invalidate();
+        });
+    }
+
     private View makeTile(final AppEntry e, final boolean favourite, ViewGroup parent) {
         View tile = LayoutInflater.from(this).inflate(R.layout.tile, parent, false);
         View frame = tile.findViewById(R.id.frame);
@@ -282,6 +301,7 @@ public class MainActivity extends Activity {
         image.setScaleType(ImageView.ScaleType.FIT_CENTER);
 
         label.setText(e.label);
+        label.setTypeface(Fonts.semi(this));
         tile.setContentDescription(e.label);
         tile.setTag(R.id.tag_pkg, e.packageName);
         tile.setTag(R.id.tag_fav, favourite);
@@ -294,7 +314,8 @@ public class MainActivity extends Activity {
         tile.setOnFocusChangeListener((v, hasFocus) -> {
             float scale = hasFocus ? 1.06f : 1f;
             v.animate().scaleX(scale).scaleY(scale).setDuration(120).start();
-            label.setTypeface(null, hasFocus ? Typeface.BOLD : Typeface.NORMAL);
+            label.setTypeface(hasFocus ? Fonts.heavy(this) : Fonts.semi(this));
+            label.setTextColor(getColor(hasFocus ? R.color.focus : R.color.ink));
         });
         return tile;
     }
@@ -543,13 +564,21 @@ public class MainActivity extends Activity {
 
     /** A big-text list dialog. Each label runs the matching action. */
     private void showList(CharSequence title, List<String> labels, final List<Runnable> actions) {
-        ArrayAdapter<String> adapter = new ArrayAdapter<>(this, R.layout.dialog_item, labels);
+        ArrayAdapter<String> adapter = new ArrayAdapter<String>(this, R.layout.dialog_item, labels) {
+            @Override
+            public View getView(int position, View convertView, ViewGroup parent) {
+                View row = super.getView(position, convertView, parent);
+                Fonts.apply(row);
+                return row;
+            }
+        };
         AlertDialog dialog = new AlertDialog.Builder(this, R.style.Dialog_TwistedHome)
                 .setCustomTitle(dialogTitle(title))
                 .setAdapter(adapter, (DialogInterface d, int which) -> actions.get(which).run())
                 .setNegativeButton(R.string.cancel, null)
                 .create();
         dialog.show();
+        styleButtons(dialog);
         ListView list = dialog.getListView();
         if (list != null) {
             // High-contrast outline on the selected row instead of the faint default highlight.
@@ -561,16 +590,29 @@ public class MainActivity extends Activity {
         View view = LayoutInflater.from(this).inflate(R.layout.dialog_message, null);
         TextView message = view.findViewById(R.id.message);
         message.setText(body);
-        new AlertDialog.Builder(this, R.style.Dialog_TwistedHome)
+        Fonts.apply(view);
+        AlertDialog dialog = new AlertDialog.Builder(this, R.style.Dialog_TwistedHome)
                 .setCustomTitle(dialogTitle(title))
                 .setView(view)
                 .setPositiveButton(R.string.ok, null)
                 .show();
+        styleButtons(dialog);
+    }
+
+    private void styleButtons(AlertDialog dialog) {
+        int[] which = {DialogInterface.BUTTON_POSITIVE, DialogInterface.BUTTON_NEGATIVE, DialogInterface.BUTTON_NEUTRAL};
+        for (int w : which) {
+            Button button = dialog.getButton(w);
+            if (button != null) {
+                button.setTypeface(Fonts.heavy(this));
+            }
+        }
     }
 
     private View dialogTitle(CharSequence title) {
         TextView tv = (TextView) LayoutInflater.from(this).inflate(R.layout.dialog_title, null);
         tv.setText(title);
+        tv.setTypeface(Fonts.heavy(this));
         return tv;
     }
 }

@@ -1,30 +1,40 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Panel key: dark gradient, thin grey edge; green-tinted with a mint edge when selected. -->
 <selector xmlns:android="http://schemas.android.com/apk/res/android">
     <item android:state_focused="true">
         <shape android:shape="rectangle">
-            <solid android:color="@color/tile_fill" />
+            <gradient
+                android:angle="270"
+                android:endColor="#123022"
+                android:startColor="#1F3A2C" />
             <stroke
-                android:width="5dp"
+                android:width="4dp"
                 android:color="@color/focus" />
-            <corners android:radius="32dp" />
+            <corners android:radius="12dp" />
         </shape>
     </item>
     <item android:state_pressed="true">
         <shape android:shape="rectangle">
-            <solid android:color="@color/tile_fill" />
+            <gradient
+                android:angle="270"
+                android:endColor="#123022"
+                android:startColor="#1F3A2C" />
             <stroke
-                android:width="5dp"
+                android:width="4dp"
                 android:color="@color/focus" />
-            <corners android:radius="32dp" />
+            <corners android:radius="12dp" />
         </shape>
     </item>
     <item>
         <shape android:shape="rectangle">
-            <solid android:color="@color/tile_fill" />
+            <gradient
+                android:angle="270"
+                android:endColor="#171717"
+                android:startColor="#2E2E2E" />
             <stroke
                 android:width="2dp"
                 android:color="@color/tile_stroke" />
-            <corners android:radius="32dp" />
+            <corners android:radius="12dp" />
         </shape>
     </item>
 </selector>

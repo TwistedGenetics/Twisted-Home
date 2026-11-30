@@ -1,6 +1,6 @@
 # Twisted Home
 
-A plain, private home screen for Fire TV (Fire OS sticks). Big high-contrast text, your favourite apps up top, everything else in a grid below. No ads, no rows of "sponsored" content, no tracking.
+A plain, private home screen for Fire TV (Fire OS sticks), styled like the Twisted Genetics MUTATOR panel. Big text, your favourite apps up top, everything else in a grid below. No ads, no rows of "sponsored" content, no tracking.
 
 ## Why it's safe to type passwords with it installed
 
@@ -11,7 +11,7 @@ On purpose, the app has:
 - **No internet permission.** Android won't let it open a network connection, so it can't send anything off the stick.
 - **No accessibility service.** Those can watch the screen and button presses. Most "take over the Home button" tools rely on them, which is why this app doesn't.
 - **No keyboard (input method).** It never handles text input for other apps.
-- **No third-party libraries.** Every line that runs is in this repo.
+- **No third-party libraries.** Every line that runs is in this repo. (The only outside files are the Montserrat font files, used under the SIL Open Font License: see `app/src/main/assets/fonts/OFL.txt`.)
 - **Backups turned off** (`allowBackup="false"`). It only stores which apps are favourites or hidden anyway.
 
 Tip: for YouTube, choose the sign-in option that shows a code and enter it on your phone at **yt.be/activate**. Then no password gets typed on the TV at all. Netflix, Disney+ and most other big apps offer the same kind of phone sign-in.
@@ -24,7 +24,7 @@ Tip: for YouTube, choose the sign-in option that shows a code and enter it on yo
 - **Hold Select** on any tile, or press **☰** on the remote, for the app menu.
 - **Back** returns to the top instead of leaving.
 - **Settings** button opens the Fire TV settings.
-- Light theme, dark text, thick black outline on whatever is selected.
+- **MUTATOR look:** matte black panel, white Montserrat lettering, the helix logo, a "screen" for the clock, and a mint outline on whatever is selected. The selected app's name lights up mint.
 
 ## Build it
 
