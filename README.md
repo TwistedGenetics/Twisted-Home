@@ -25,6 +25,7 @@ Tip: for YouTube, choose the sign-in option that shows a code and enter it on yo
 - **Back** returns to the top instead of leaving.
 - **Settings** button opens the Fire TV settings.
 - **MUTATOR look:** matte black panel, white Montserrat lettering, the helix logo, a "screen" for the clock, and a mint outline on whatever is selected. The selected app's name lights up mint.
+- **Wallpaper:** a neon corridor behind everything, under a dark tint so the text stays readable. To change it, replace `app/src/main/res/drawable-nodpi/wallpaper.jpg` with any 1920 x 1080 JPEG.
 
 ## Build it
 

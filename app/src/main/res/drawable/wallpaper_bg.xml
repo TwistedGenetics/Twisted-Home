@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    The wallpaper (1920 x 1080, in drawable-nodpi so it isn't scaled up in memory), under a
+    55% black tint so the white lettering stays easy to read from the sofa.
+-->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <bitmap
+            android:gravity="fill"
+            android:src="@drawable/wallpaper" />
+    </item>
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="#8C000000" />
+        </shape>
+    </item>
+</layer-list>

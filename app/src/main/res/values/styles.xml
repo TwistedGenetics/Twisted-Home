@@ -2,7 +2,7 @@
 <resources>
 
     <style name="Theme.TwistedHome" parent="android:Theme.Material.NoActionBar">
-        <item name="android:windowBackground">@drawable/panel_bg</item>
+        <item name="android:windowBackground">@drawable/wallpaper_bg</item>
         <item name="android:windowFullscreen">true</item>
         <item name="android:windowContentOverlay">@null</item>
         <item name="android:colorPrimary">@color/bg</item>
