@@ -72,7 +72,65 @@ Amazon's current firmware won't let any app take over the remote's **Home** butt
   This only covers a real power-up. Waking from sleep goes to Amazon's screen.
 - **Pin it** to the front of Amazon's app row so it's one click from Home.
 - **Remote button:** the Alexa Voice Remote Pro and some cheap third-party Fire TV remotes have programmable buttons. Amazon only lets these open Appstore apps, so a small "opener" app from the Appstore is needed in between.
-- **Custom firmware:** if the stick is ever unlocked or running a custom ROM, turn on *Options › Use as Home app*. Twisted Home then becomes a real Home screen.
+- **Rooted stick:** on an unlocked stick, Twisted Home can be the real Home screen. See the next section.
+
+## Rooted stick: make Twisted Home the real Home screen
+
+With root, Amazon's home screen can be switched off. The remote's **Home** button then goes straight to Twisted Home: no ads, no workarounds.
+
+**Which sticks:** the Fire TV Stick 4K 2nd Gen (2023, `mantra`), 4K Max 2nd Gen (`karat`) and 4K Plus, on Fire OS 8. These can be rooted and bootloader-unlocked with the XDA tools:
+
+- [Temp ROOT] Fire TV Stick 4K 2nd Gen series (karat/mantra): <https://xdaforums.com/t/temp-root-fire-tv-stick-4k-2nd-gen-series-karat-mantra.4798627/>
+- [UNLOCK][ROOT][TWRP][UNBRICK] Fire TV Stick 4K 2nd Gen series (karat/mantra): <https://xdaforums.com/t/unlock-root-twrp-unbrick-fire-tv-stick-4k-2nd-gen-series-karat-mantra.4798951/>
+
+Follow those threads for the root and unlock themselves. This section only covers what to do once you have a root shell.
+
+### Before you start
+
+- **Don't take Amazon updates.** A newer Fire OS can patch the exploit. The temp root switches off Amazon's update service by default. Leave it off.
+- **Only use files from the XDA threads and the amonet GitHub.** "Jailbreak" downloads from anywhere else can carry malware.
+- **Don't touch the LK, TEE or preloader partitions** from the root shell. The thread warns that damaging them permanently bricks the stick, and there's no recovery path for that.
+- **Leave ADB debugging on** until you've checked that Home works. ADB is your way back if something goes wrong.
+
+### Switch it over
+
+1. Install Twisted Home (see above) and open it once.
+2. Turn on *Options › Use as Home app*. **Do this first.** If Amazon's home screen is switched off while no other Home app is registered, the stick drops to a blank fallback screen.
+3. From your Mac, open a root shell and run:
+
+   ```bash
+   adb shell
+   su
+   cmd package set-home-activity uk.co.twistedgenetics.home/.HomeAlias
+   pm disable com.amazon.firehomestarter
+   pm disable com.amazon.tv.launcher/.ui.HomeActivity_vNext
+   exit
+   exit
+   ```
+
+   This switches off only the *home screen part* of Amazon's launcher and its "Home starter". The rest of the launcher package stays on. **Don't** run `pm disable com.amazon.tv.launcher` on the whole package: that hides the Fire TV Settings pages, and Twisted Home's Settings button would stop working.
+
+4. Press **Home** on the remote. Twisted Home should open. If Android asks which Home app to use, pick Twisted Home and choose *Always*.
+5. Restart the stick (*Settings › My Fire TV › Restart*) and check it comes up in Twisted Home. *Options › Open at start-up* isn't needed any more, so you can switch it off.
+
+### Undo it
+
+```bash
+adb shell
+su
+pm enable com.amazon.tv.launcher/.ui.HomeActivity_vNext
+pm enable com.amazon.firehomestarter
+exit
+exit
+```
+
+Then turn *Options › Use as Home app* off. The Home button goes back to Amazon's screen.
+
+**If the stick gets stuck on a blank screen:** it's Amazon's fallback Home. Connect with `adb connect <stick-ip>:5555` and run the undo commands above.
+
+### The trade-off
+
+Keeping the unlock means keeping Amazon's updates off, so the stick stops getting security fixes. And it now has root, on a device where you type passwords. Twisted Home itself doesn't change: it still has no internet permission and never sees your typing. But the stick as a whole is less locked down than before. Phone-code sign-ins (YouTube at **yt.be/activate**, Netflix, Disney+ and so on) matter more from here on: no password gets typed on the TV at all.
 
 ## Compatibility
 
